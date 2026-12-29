@@ -12,6 +12,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2307090e'/><circle cx='16' cy='16' r='6' fill='%2310b981'/></svg>">
 </head>
 <body>
+  <canvas class="field-canvas" id="mycelium" aria-hidden="true"></canvas>
+  <canvas class="root-canvas" id="root-growth" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-nav">
@@ -37,7 +39,6 @@
   <main id="main">
     <section id="inicio">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-cells" aria-hidden="true"></div>
       <div class="container">
         <p class="kicker">Biologist · AI engineer · Medellín</p>
         <h1 class="display">Alejandro <span class="gradient-text">Pérez-Muñoz</span></h1>
@@ -80,21 +81,26 @@
           <span class="section-num">01</span>
           <h2 class="section-title">What I offer</h2>
         </div>
-        <p class="section-lead">Biology training plus applied machine learning: field questions, leakage-aware evaluation, and services other people can run.</p>
+        <p class="section-lead">I build and evaluate machine-learning systems, put them behind APIs, and keep the data and operations work around them reliable. The biology background is how I treat measurement, messy data, and holdouts.</p>
         <div class="offer-grid">
           <article class="card">
-            <h3 class="role-title">Biology and conservation ML</h3>
-            <p class="project-copy">Trait-based extinction-risk ranking, microbiome habitat classification, climatic suitability from GBIF and WorldClim, and species occurrence maps grounded in GBIF and iNaturalist.</p>
+            <h3 class="role-title">ML systems and evaluation</h3>
+            <p class="project-copy">At Anyone AI I built end-to-end ML systems in Python: a multimodal text-and-image classifier at 92.7% accuracy and 0.99 AUC, a YOLOv8 shelf-gap detector at 0.555 mAP@0.5:0.95, and a leak-free credit-risk pipeline that raised validation ROC AUC from 0.68 to 0.73. The 2026 XG Hackathon model beat the production expected-goals model then in use.</p>
           </article>
           <article class="card">
-            <h3 class="role-title">End-to-end ML systems</h3>
-            <p class="project-copy">Classification, computer vision, and multimodal models in Python, served with FastAPI, tested with pytest, and packaged with Docker Compose. Anyone AI work includes a YOLOv8 shelf-gap detector and a 16-category text-and-image classifier.</p>
+            <h3 class="role-title">Deployment and APIs</h3>
+            <p class="project-copy">The shelf-gap detector shipped as a FastAPI + React demo with Postgres audits, JWT auth, a five-service Docker Compose stack, and 300+ tests. Public work includes telco churn prediction, with XGBoost and Keras behind one FastAPI service, and MAPI, an end-to-end data service with an LLM query planner.</p>
           </article>
           <article class="card">
-            <h3 class="role-title">Data operations and support</h3>
-            <p class="project-copy">Live data collection, AI-output validation, API investigation, Grafana dashboards, SOPs, and root-cause analysis on business-critical pipelines.</p>
+            <h3 class="role-title">Data pipelines</h3>
+            <p class="project-copy">I built an ELT pipeline in Python: e-commerce CSVs and a public REST API, loaded into SQLite via SQLAlchemy, transformed with SQL and pandas, and tested with pytest. Skills on the CV also include ETL/ELT, Airflow, and leakage-aware holdouts.</p>
+          </article>
+          <article class="card">
+            <h3 class="role-title">Operations and support</h3>
+            <p class="project-copy">At Genius Sports I have 2+ years in AI-driven data operations: validating AI model outputs, leading 50+ operators at 95% data accuracy and 90% SLA, and supporting CI/CD with Grafana, API investigation, root-cause analysis, and SOPs.</p>
           </article>
         </div>
+        <p class="offer-note">Biology remains the differentiator: a Bachelor of Biology from Universidad EAFIT, probiotic isolation research at Alura, and public repositories that apply the same evaluation habits to species, microbiome, and climate data.</p>
       </div>
     </section>
 
@@ -479,6 +485,7 @@
     </div>
   </footer>
 
+  <script src="js/field.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
