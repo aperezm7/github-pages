@@ -37,18 +37,38 @@ html {
 body {
   margin: 0;
   background-color: var(--void);
-  background-image:
-    linear-gradient(to right, rgba(16, 185, 129, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(6, 182, 212, 0.03) 1px, transparent 1px),
-    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(16, 185, 129, 0.08), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(6, 182, 212, 0.06), transparent 50%);
-  background-size: 40px 40px, 40px 40px, auto, auto;
   color: var(--mist);
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.6;
   font-feature-settings: "cv01" on, "ss03" on, "zero" on;
   -webkit-font-smoothing: antialiased;
+}
+
+.field-canvas,
+.root-canvas {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.field-canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.root-canvas {
+  top: var(--nav-h);
+  left: 0;
+  width: 72px;
+  height: calc(100vh - var(--nav-h));
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 .skip-link {
@@ -91,6 +111,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cyber-cyan); ou
   gap: 16px;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .wordmark {
   font-family: var(--mono);
   font-size: 15px;
@@ -107,6 +133,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cyber-cyan); ou
   border-radius: 50%;
   background: var(--bio-green);
   box-shadow: 0 0 10px var(--bio-green);
+}
+
+.site-nav nav { margin-left: auto; }
+
+.portrait {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  box-shadow: 0 0 0 2px rgba(7, 9, 14, 0.8);
+  flex-shrink: 0;
 }
 
 .nav-toggle {
@@ -152,6 +191,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cyber-cyan); ou
 }
 
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--graphite);
+  background: var(--carbon);
+  color: var(--paper);
+  flex-shrink: 0;
+}
+.icon-btn:hover {
+  border-color: var(--cyber-cyan);
+  color: var(--paper);
+}
 
 .btn-primary {
   display: inline-flex;
@@ -201,18 +257,6 @@ section:first-of-type { padding-top: 72px; position: relative; }
   z-index: -1;
 }
 
-.hero-cells {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0.35;
-  background-image:
-    radial-gradient(circle at 18% 30%, rgba(132, 204, 22, 0.18) 0 2px, transparent 3px),
-    radial-gradient(circle at 72% 22%, rgba(16, 185, 129, 0.2) 0 3px, transparent 4px),
-    radial-gradient(circle at 84% 58%, rgba(6, 182, 212, 0.16) 0 2px, transparent 3px),
-    radial-gradient(circle at 40% 70%, rgba(228, 242, 34, 0.08) 0 2px, transparent 3px);
-}
 
 .kicker {
   display: inline-flex;
@@ -363,7 +407,13 @@ h3.role-title { font-size: 19px; font-weight: 600; color: var(--paper); margin: 
   gap: 20px;
 }
 
-.offer-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.offer-note {
+  margin: 20px 0 0;
+  max-width: 46rem;
+  color: var(--fog);
+  font-size: 15px;
+}
 .projects-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .edu-grid, .two-col { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 
@@ -464,8 +514,9 @@ h3.role-title { font-size: 19px; font-weight: 600; color: var(--paper); margin: 
 }
 
 @media (max-width: 860px) {
-  .nav-toggle { display: inline-flex; }
-  .nav-toggle { margin-left: auto; }
+  .nav-toggle { display: inline-flex; margin-left: auto; }
+  .site-nav nav { margin-left: 0; }
+  .portrait { width: 36px; height: 36px; }
   .nav-links {
     display: none;
     position: absolute;
@@ -485,6 +536,7 @@ h3.role-title { font-size: 19px; font-weight: 600; color: var(--paper); margin: 
   .nav-links li:last-child { border-bottom: 0; padding-top: 12px; }
   .nav-links a { display: block; padding: 12px 0; }
   .pill-neutral { justify-content: center; }
+  .offer-grid { grid-template-columns: 1fr; }
   section { padding-top: 40px; }
   section:first-of-type { padding-top: 40px; }
 }
@@ -493,4 +545,5 @@ h3.role-title { font-size: 19px; font-weight: 600; color: var(--paper); margin: 
   .container, .nav-inner { padding-left: 16px; padding-right: 16px; }
   .card { padding: 18px; }
   .display { font-size: clamp(2rem, 10vw, 2.6rem); }
+  .root-canvas { width: 36px; opacity: 0.85; }
 }

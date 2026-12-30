@@ -12,15 +12,19 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2307090e'/><circle cx='16' cy='16' r='6' fill='%2310b981'/></svg>">
 </head>
 <body>
+  <canvas class="field-canvas" id="mycelium" aria-hidden="true"></canvas>
+  <canvas class="root-canvas" id="root-growth" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-nav">
     <div class="nav-inner">
-      <a class="wordmark" href="#inicio" aria-label="Alejandro Pérez-Muñoz, home">
-        <span class="status-dot" aria-hidden="true"></span>
-        aperezm7
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <div class="brand">
+        <a class="wordmark" href="#inicio" aria-label="Alejandro Pérez-Muñoz, home">
+          <span class="status-dot" aria-hidden="true"></span>
+          aperezm7
+        </a>
+        <img class="portrait" src="assets/portrait.jpg" width="40" height="40" alt="Portrait of Alejandro Pérez-Muñoz">
+      </div>
       <nav aria-label="Sections">
         <ul class="nav-links" id="site-menu">
           <li><a href="#ofrezco">Offer</a></li>
@@ -31,24 +35,34 @@
           <li><a class="pill-neutral" href="assets/AlejandroPerez-ai-engineer.pdf" download="AlejandroPerez-ai-engineer.pdf" data-download-cv>Download CV</a></li>
         </ul>
       </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
     </div>
   </header>
 
   <main id="main">
     <section id="inicio">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-cells" aria-hidden="true"></div>
       <div class="container">
-        <p class="kicker">Biologist · AI engineer · Medellín</p>
+        <p class="kicker">AI engineer · Biologist · Medellín</p>
         <h1 class="display">Alejandro <span class="gradient-text">Pérez-Muñoz</span></h1>
-        <p class="headline-sub">From soil isolates and species maps to models that ship.</p>
+        <p class="headline-sub">End-to-end ML systems, from evaluation to deployment.</p>
         <p class="summary">
-          AI Engineer with a biology background and 2+ years in AI-driven data operations at Genius Sports,
-          validating AI model outputs and giving technical support across API integrations, cloud, and DevOps.
-          At Anyone AI I built end-to-end ML systems in Python. I also keep public biology and machine-learning
-          repositories under github.com/aperezm7. Remote and international team experience.
+          AI Engineer with 2+ years validating AI model outputs and supporting APIs, cloud, and CI/CD at Genius Sports.
+          At Anyone AI I built end-to-end ML systems in Python: a multimodal classifier, a YOLOv8 detector served with
+          FastAPI, React, and Docker Compose, a leak-free credit-risk pipeline, and an ELT pipeline tested with pytest.
+          Biology is the differentiator: measurement, messy data, and leakage-aware holdouts.
         </p>
         <div class="btn-row">
+          <a class="icon-btn" href="https://github.com/aperezm7" aria-label="GitHub profile of Alejandro Pérez-Muñoz">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/alejandro-pérez-muñoz-7aa77724b" aria-label="LinkedIn profile of Alejandro Pérez-Muñoz">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M14.82 0H1.18C.53 0 0 .53 0 1.18v12.64C0 14.47.53 15 1.18 15h13.64c.65 0 1.18-.53 1.18-1.18V1.18C16 .53 15.47 0 14.82 0zM4.75 12.75H2.54V5.7h2.21v7.05zM3.64 4.73a1.28 1.28 0 1 1 0-2.56 1.28 1.28 0 0 1 0 2.56zm9.11 8.02h-2.21V9.32c0-.82-.01-1.87-1.14-1.87-1.14 0-1.32.89-1.32 1.81v3.49H6.87V5.7h2.12v.96h.03c.3-.56 1.02-1.14 2.1-1.14 2.25 0 2.66 1.48 2.66 3.4v3.83z"/>
+            </svg>
+          </a>
           <a class="btn-primary" href="assets/AlejandroPerez-ai-engineer.pdf" download="AlejandroPerez-ai-engineer.pdf" data-download-cv>Download CV</a>
           <a class="btn-ghost" href="#projects">See projects</a>
           <a class="btn-ghost" href="#ofrezco">What I offer</a>
@@ -80,21 +94,26 @@
           <span class="section-num">01</span>
           <h2 class="section-title">What I offer</h2>
         </div>
-        <p class="section-lead">Biology training plus applied machine learning: field questions, leakage-aware evaluation, and services other people can run.</p>
+        <p class="section-lead">I train, evaluate, and deploy machine-learning systems, then keep the APIs, pipelines, and operations around them reliable. Biology stays a short differentiator, not the main pitch.</p>
         <div class="offer-grid">
           <article class="card">
-            <h3 class="role-title">Biology and conservation ML</h3>
-            <p class="project-copy">Trait-based extinction-risk ranking, microbiome habitat classification, climatic suitability from GBIF and WorldClim, and species occurrence maps grounded in GBIF and iNaturalist.</p>
+            <h3 class="role-title">ML systems and evaluation</h3>
+            <p class="project-copy">Anyone AI work includes a multimodal text-and-image classifier at 92.7% accuracy and 0.99 AUC, a YOLOv8 shelf-gap detector at 0.555 mAP@0.5:0.95, and a leak-free credit-risk pipeline that raised validation ROC AUC from 0.68 to 0.73. The 2026 XG Hackathon expected-goals model beat the production model then in use.</p>
           </article>
           <article class="card">
-            <h3 class="role-title">End-to-end ML systems</h3>
-            <p class="project-copy">Classification, computer vision, and multimodal models in Python, served with FastAPI, tested with pytest, and packaged with Docker Compose. Anyone AI work includes a YOLOv8 shelf-gap detector and a 16-category text-and-image classifier.</p>
+            <h3 class="role-title">Deployment and APIs</h3>
+            <p class="project-copy">The shelf-gap detector was deployed as a FastAPI + React demo with Postgres, JWT auth, Docker Compose, and 300+ tests. Public repositories include telco churn prediction, with XGBoost and Keras behind one FastAPI endpoint, and MAPI, an end-to-end data service with an LLM query planner.</p>
           </article>
           <article class="card">
-            <h3 class="role-title">Data operations and support</h3>
-            <p class="project-copy">Live data collection, AI-output validation, API investigation, Grafana dashboards, SOPs, and root-cause analysis on business-critical pipelines.</p>
+            <h3 class="role-title">Data pipelines</h3>
+            <p class="project-copy">I built an ELT pipeline in Python from CSVs and a public REST API into SQLite with SQLAlchemy, then transformed the data with SQL and pandas and tested it with pytest. The CV also lists ETL/ELT, Airflow, and leakage-aware holdouts.</p>
+          </article>
+          <article class="card">
+            <h3 class="role-title">Operations and support</h3>
+            <p class="project-copy">Genius Sports work covers AI-output validation, leading 50+ operators at 95% data accuracy and 90% SLA, and current AI technical support: CI/CD, Grafana, API investigation, root-cause analysis, and SOPs.</p>
           </article>
         </div>
+        <p class="offer-note">Biology differentiator: Bachelor of Biology, Universidad EAFIT, and probiotic isolation research at Alura.</p>
       </div>
     </section>
 
@@ -479,6 +498,7 @@
     </div>
   </footer>
 
+  <script src="js/field.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
