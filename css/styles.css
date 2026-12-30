@@ -129,6 +129,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cyber-cyan); ou
   box-shadow: 0 0 10px var(--bio-green);
 }
 
+.site-nav nav { margin-left: auto; }
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.portrait {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  box-shadow: 0 0 0 2px rgba(7, 9, 14, 0.8);
+  flex-shrink: 0;
+}
+
 .nav-toggle {
   display: none;
   background: var(--carbon);
@@ -172,6 +191,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cyber-cyan); ou
 }
 
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--graphite);
+  background: var(--carbon);
+  color: var(--paper);
+  flex-shrink: 0;
+}
+.icon-btn:hover {
+  border-color: var(--cyber-cyan);
+  color: var(--paper);
+}
 
 .btn-primary {
   display: inline-flex;
@@ -479,7 +515,9 @@ h3.role-title { font-size: 19px; font-weight: 600; color: var(--paper); margin: 
 
 @media (max-width: 860px) {
   .nav-toggle { display: inline-flex; }
-  .nav-toggle { margin-left: auto; }
+  .site-nav nav { margin-left: 0; }
+  .nav-end { margin-left: auto; }
+  .portrait { width: 36px; height: 36px; }
   .nav-links {
     display: none;
     position: absolute;

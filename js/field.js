@@ -9,8 +9,8 @@
 
   let width = 0;
   let height = 0;
-  let nodes = [];
-  let edges = [];
+  let filaments = [];
+  let junctions = [];
   let pointer = { x: -9999, y: -9999, active: false };
   let raf = 0;
 
@@ -32,51 +32,55 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function buildNetwork() {
-    const rand = mulberry32(Math.floor(width * 13 + height * 7));
-    const count = Math.max(28, Math.round((width * height) / 28000));
-    nodes = [];
-    edges = [];
+  function growHypha(rand, x, y, angle, length, widthPx, depth) {
+    const points = [{ x: x, y: y }];
+    const steps = Math.max(6, Math.round(length / 10));
+    let cx = x;
+    let cy = y;
+    let heading = angle;
 
-    for (let i = 0; i < count; i += 1) {
-      nodes.push({
-        x: rand() * width,
-        y: rand() * height,
-        r: 1.1 + rand() * 1.8,
-        neural: rand() > 0.55,
-      });
+    for (let i = 0; i < steps; i += 1) {
+      heading += (rand() - 0.5) * 0.85;
+      const step = 7 + rand() * 9;
+      cx += Math.cos(heading) * step;
+      cy += Math.sin(heading) * step;
+      points.push({ x: cx, y: cy });
+
+      if (rand() > 0.78 && depth < 3) {
+        const branchAngle = heading + (rand() > 0.5 ? 0.7 : -0.7) + (rand() - 0.5) * 0.4;
+        growHypha(rand, cx, cy, branchAngle, length * (0.35 + rand() * 0.3), widthPx * 0.72, depth + 1);
+      }
     }
 
-    nodes.forEach(function (node, i) {
-      const nearest = nodes
-        .map(function (other, j) {
-          const dx = other.x - node.x;
-          const dy = other.y - node.y;
-          return { j: j, d: Math.hypot(dx, dy) };
-        })
-        .filter(function (item) {
-          return item.j !== i;
-        })
-        .sort(function (a, b) {
-          return a.d - b.d;
-        })
-        .slice(0, 3);
-
-      nearest.forEach(function (item) {
-        if (item.j < i) return;
-        if (item.d > Math.min(width, height) * 0.28) return;
-        const mx = (node.x + nodes[item.j].x) / 2;
-        const my = (node.y + nodes[item.j].y) / 2;
-        const bend = (rand() - 0.5) * item.d * 0.45;
-        edges.push({
-          a: i,
-          b: item.j,
-          cx: mx + bend,
-          cy: my - bend * 0.6,
-          mycelium: rand() > 0.35,
-        });
-      });
+    filaments.push({
+      points: points,
+      width: widthPx,
+      neural: rand() > 0.72,
     });
+
+    if (rand() > 0.55) {
+      junctions.push({
+        x: points[Math.floor(points.length * 0.45)].x,
+        y: points[Math.floor(points.length * 0.45)].y,
+        r: 0.8 + rand() * 1.3,
+      });
+    }
+  }
+
+  function buildNetwork() {
+    const rand = mulberry32(Math.floor(width * 19 + height * 11));
+    filaments = [];
+    junctions = [];
+    const seeds = Math.max(22, Math.round((width * height) / 22000));
+
+    for (let i = 0; i < seeds; i += 1) {
+      const x = rand() * width;
+      const y = rand() * height;
+      const angle = rand() * Math.PI * 2;
+      const length = 70 + rand() * 150;
+      const hyphaWidth = 0.55 + rand() * 1.35;
+      growHypha(rand, x, y, angle, length, hyphaWidth, 0);
+    }
   }
 
   function glowAt(x, y) {
@@ -99,28 +103,32 @@
       fieldCtx.fillRect(0, 0, width, height);
     }
 
-    edges.forEach(function (edge) {
-      const a = nodes[edge.a];
-      const b = nodes[edge.b];
-      const boost = Math.max(glowAt(a.x, a.y), glowAt(b.x, b.y), glowAt(edge.cx, edge.cy));
+    filaments.forEach(function (filament) {
+      const mid = filament.points[Math.floor(filament.points.length / 2)];
+      const boost = glowAt(mid.x, mid.y);
       fieldCtx.beginPath();
-      fieldCtx.moveTo(a.x, a.y);
-      if (edge.mycelium) fieldCtx.quadraticCurveTo(edge.cx, edge.cy, b.x, b.y);
-      else fieldCtx.lineTo(b.x, b.y);
-      fieldCtx.strokeStyle = edge.mycelium
-        ? "rgba(16, 185, 129," + (0.2 + boost * 0.75) + ")"
-        : "rgba(6, 182, 212," + (0.18 + boost * 0.7) + ")";
-      fieldCtx.lineWidth = edge.mycelium ? 1.2 + boost * 1.8 : 0.95 + boost * 1.4;
+      fieldCtx.moveTo(filament.points[0].x, filament.points[0].y);
+      for (let i = 1; i < filament.points.length - 1; i += 1) {
+        const current = filament.points[i];
+        const next = filament.points[i + 1];
+        fieldCtx.quadraticCurveTo(current.x, current.y, (current.x + next.x) / 2, (current.y + next.y) / 2);
+      }
+      const last = filament.points[filament.points.length - 1];
+      fieldCtx.lineTo(last.x, last.y);
+      fieldCtx.strokeStyle = filament.neural
+        ? "rgba(6, 182, 212," + (0.16 + boost * 0.7) + ")"
+        : "rgba(16, 185, 129," + (0.2 + boost * 0.75) + ")";
+      fieldCtx.lineWidth = filament.width + boost * 1.4;
+      fieldCtx.lineCap = "round";
+      fieldCtx.lineJoin = "round";
       fieldCtx.stroke();
     });
 
-    nodes.forEach(function (node) {
+    junctions.forEach(function (node) {
       const boost = glowAt(node.x, node.y);
       fieldCtx.beginPath();
-      fieldCtx.arc(node.x, node.y, node.r + boost * 1.4, 0, Math.PI * 2);
-      fieldCtx.fillStyle = node.neural
-        ? "rgba(6, 182, 212," + (0.42 + boost * 0.55) + ")"
-        : "rgba(132, 204, 22," + (0.4 + boost * 0.55) + ")";
+      fieldCtx.arc(node.x, node.y, node.r + boost, 0, Math.PI * 2);
+      fieldCtx.fillStyle = "rgba(132, 204, 22," + (0.28 + boost * 0.5) + ")";
       fieldCtx.fill();
     });
   }
