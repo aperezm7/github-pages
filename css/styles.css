@@ -111,6 +111,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cyber-cyan); ou
   gap: 16px;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .wordmark {
   font-family: var(--mono);
   font-size: 15px;
@@ -130,12 +136,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cyber-cyan); ou
 }
 
 .site-nav nav { margin-left: auto; }
-
-.nav-end {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
 
 .portrait {
   width: 40px;
@@ -514,9 +514,8 @@ h3.role-title { font-size: 19px; font-weight: 600; color: var(--paper); margin: 
 }
 
 @media (max-width: 860px) {
-  .nav-toggle { display: inline-flex; }
+  .nav-toggle { display: inline-flex; margin-left: auto; }
   .site-nav nav { margin-left: 0; }
-  .nav-end { margin-left: auto; }
   .portrait { width: 36px; height: 36px; }
   .nav-links {
     display: none;
